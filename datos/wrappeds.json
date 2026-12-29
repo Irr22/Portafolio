@@ -1,0 +1,79 @@
+[
+  {
+    "year": 2026,
+    "subtitle": { "es": "De 1 vista a 22.648. Mi mejor año.", "en": "From 1 view to 22,648. My best year." },
+    "story": {
+      "title": { "es": "El año que decidí no parar", "en": "The year I decided not to stop" },
+      "text": { "es": "En 2026 Medieval Empire recibió una gran actualización...", "en": "In 2026 Medieval Empire got a major update..." }
+    },
+    "monthly": {
+      "youtubePubli": {
+        "title": { "es": "Canal de promoción", "en": "Promo channel" },
+        "hook": { "es": "Empecé enero con 1 vista. Literalmente una.", "en": "I started January with 1 view. Literally one." },
+        "comment": { "es": "Pocas, sí. Pero muchísimas más que las 0 con las que arranqué.", "en": "Few, yes. But way more than the 0 I started with." },
+        "data": [
+          { "m": "Ene", "v": 1 }, { "m": "Feb", "v": 785 }, { "m": "Mar", "v": 4230 },
+          { "m": "Abr", "v": 3749 }, { "m": "May", "v": 720 }, { "m": "Jun", "v": 830 },
+          { "m": "Jul", "v": 6 }, { "m": "Ago", "v": 1118 }, { "m": "Sep", "v": 10502 },
+          { "m": "Oct", "v": 22648, "highlight": true }, { "m": "Nov", "v": 12460 }, { "m": "Dic", "v": 14000 }
+        ]
+      },
+      "youtubeDev": {
+        "title": { "es": "Canal de desarrollo", "en": "Dev channel" },
+        "hook": { "es": "Shorts vs vídeos largos, mes a mes.", "en": "Shorts vs long videos, month by month." },
+        "comment": { "es": "Junio y julio fueron los picos de Shorts.", "en": "June and July were the Shorts peaks." },
+        "data": [
+          { "m": "Ene", "shorts": 51, "longs": 728 }, { "m": "Feb", "shorts": 75, "longs": 455 },
+          { "m": "Mar", "shorts": 128, "longs": 531 }, { "m": "Abr", "shorts": 123, "longs": 434 },
+          { "m": "May", "shorts": 128, "longs": 500 }, { "m": "Jun", "shorts": 3728, "longs": 692 },
+          { "m": "Jul", "shorts": 4459, "longs": 483, "highlight": true }, { "m": "Ago", "shorts": 2358, "longs": 406 },
+          { "m": "Sep", "shorts": 274, "longs": 736 }, { "m": "Oct", "shorts": 133, "longs": 818 },
+          { "m": "Nov", "shorts": 125, "longs": 490 }, { "m": "Dic", "shorts": 69, "longs": 277 }
+        ]
+      },
+      "tiktok": {
+        "title": { "es": "TikTok", "en": "TikTok" },
+        "hook": { "es": "Empecé en marzo. Y me quedé.", "en": "I started in March. And I stayed." },
+        "comment": { "es": "Noviembre y diciembre fueron los más estables.", "en": "November and December were the most stable." },
+        "data": [
+          { "m": "Mar", "v": 2600 }, { "m": "Abr", "v": 8600 }, { "m": "May", "v": 4000 },
+          { "m": "Jun", "v": 5500 }, { "m": "Jul", "v": 478 }, { "m": "Ago", "v": 680 },
+          { "m": "Sep", "v": 22200 }, { "m": "Oct", "v": 14800 },
+          { "m": "Nov", "v": 22200, "highlight": true }, { "m": "Dic", "v": 21800, "highlight": true }
+        ]
+      },
+      "instagram": {
+        "title": { "es": "Instagram", "en": "Instagram" },
+        "hook": { "es": "La decepción del año.", "en": "The disappointment of the year." },
+        "comment": { "es": "7.300 vistas en todo el año. También cuenta.", "en": "7,300 views all year. That counts too." },
+        "total": "7.300"
+      }
+    },
+    "games": {
+      "title": { "es": "Descargas", "en": "Downloads" },
+      "hook": { "es": "84 personas instalaron algo mío este año.", "en": "84 people installed something of mine this year." },
+      "comment": { "es": "Poco, pero cada descarga es alguien que probó lo que hice.", "en": "Not much, but every download is someone who tried what I made." },
+      "total": 84,
+      "breakdown": [
+        { "name": "Goblin Forest Slayer", "v": 43 },
+        { "name": "Medieval Empire", "v": 30 },
+        { "name": "Paint the Animal", "v": 11 },
+        { "name": "La Orden: Misión Cero", "v": 0, "note": { "es": "en beta", "en": "in beta" } }
+      ]
+    },
+    "beyond": {
+      "title": { "es": "Más allá de los números", "en": "Beyond the numbers" },
+      "items": [
+        { "icon": "🎓", "text": { "es": "Bachillerato terminado. Sin abandonar el código.", "en": "High School finished. Without dropping the code." } },
+        { "icon": "🤖", "text": { "es": "TDR: Aural, IA local para gestionar el tiempo.", "en": "Research: Aural, local AI for time management." } }
+      ]
+    },
+    "video": {
+      "youtube": "https://www.youtube.com/embed/VIDEO_ID_AQUI",
+      "short": "https://youtube.com/shorts/SHORT_ID_AQUI",
+      "title": { "es": "El Wrapped completo, en vídeo", "en": "The full Wrapped, on video" },
+      "caption": { "es": "Si prefieres verlo antes que leerlo, aquí lo tienes.", "en": "If you'd rather watch it than read it, here it is." },
+      "shortCaption": { "es": "Ver el Short →", "en": "Watch the Short →" }
+    }
+  }
+]
