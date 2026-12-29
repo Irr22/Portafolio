@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>irr 222 | Indie Developer & Writer</title>
   <link rel="icon" type="image/gif" href="./assets/logo.gif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body data-page="home">
 
+  <!-- NAVBAR ORIGINAL -->
   <nav class="navbar" id="navbar">
     <div class="nav-content">
       <a href="index.html" class="nav-brand">
-        <img src="./assets/logo.gif" alt="irr 222" />
+        <img src="./assets/logo.gif" alt="irr 222 logo" />
         <span>irr 222</span>
       </a>
       <ul class="nav-links" id="nav-links">
@@ -22,129 +25,193 @@
         <li><a href="libros.html" data-i18n="nav.libros">Libros</a></li>
         <li><a href="otros.html" data-i18n="nav.otros">Investigación</a></li>
         <li><a href="trayectoria.html" data-i18n="nav.trayectoria">Trayectoria</a></li>
+        <li data-lang-selector></li>
       </ul>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div data-lang-selector></div>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="aria.toggleTheme">🌙</button>
-        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú" data-i18n-aria="aria.menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge reveal">
-        <span class="dot"></span>
-        <span data-i18n="home.heroBadge">Indie Game Developer</span>
+  <!-- Overlay de transició entre pàgines -->
+  <div class="page-transition-overlay" id="page-transition-overlay" aria-hidden="true">
+    <div class="pt-spiral"></div>
+  </div>
+
+  <!-- HERO: Experiència per etapes -->
+  <section class="hero" id="hero">
+    <div class="hero-stages">
+
+      <!-- ETAPA 0: Capçalera -->
+      <div class="hero-stage hero-stage-header" data-stage="0">
+        <div class="hero-stage-inner">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="home.heroBadge">Indie Game Developer & Writer</span>
+          </div>
+          <h1 class="hero-title">
+            IRR <span class="accent">222</span>
+          </h1>
+          <p class="hero-scroll-hint" data-i18n="home.scrollHint">↓ Scroll</p>
+        </div>
       </div>
-      <h1 class="hero-title reveal" data-i18n="home.heroTitle">IRR 222</h1>
-      <p class="hero-description reveal" data-i18n="home.heroDescription">
-        Indie Game Developer apasionado por la creación de mundos digitales y la lógica de videojuegos en Unity.
+
+      <!-- ETAPA 1: Frase 1 (2 nivells) -->
+      <div class="hero-stage" data-stage="1">
+        <div class="hero-stage-inner">
+          <div class="hero-mascot hero-mascot-left" data-mascot="1">
+            <img src="./assets/hero/mascot-1.png" alt="" />
+          </div>
+          <div class="hero-text-block">
+            <p class="hero-text-main" data-i18n="home.heroIntroMain">
+              Hago juegos, escribo libros y construyo con IA.
+            </p>
+            <p class="hero-text-sub" data-i18n="home.heroIntroSub">
+              Soy ese indie dev que hace más de lo que debería: sé que me paso, pero no puedo parar.
+            </p>
+          </div>
+          <div class="hero-mascot hero-mascot-right" data-mascot="2">
+            <img src="./assets/hero/mascot-2.png" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: Frase 2 (2 nivells) -->
+      <div class="hero-stage" data-stage="2">
+        <div class="hero-stage-inner">
+          <div class="hero-mascot hero-mascot-left" data-mascot="3">
+            <img src="./assets/hero/mascot-3.png" alt="" />
+          </div>
+          <div class="hero-text-block">
+            <p class="hero-text-main" data-i18n="home.heroPassionMain">
+              Lo que me mueve es que vivas mis historias.
+            </p>
+            <p class="hero-text-sub" data-i18n="home.heroPassionSub">
+              O hacer juegos que te saquen un rato de aquí y te lleven a otro mundo.
+            </p>
+          </div>
+          <div class="hero-mascot hero-mascot-right" data-mascot="4">
+            <img src="./assets/hero/mascot-4.png" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: Frase 3 (2 nivells) + Botons -->
+      <div class="hero-stage" data-stage="3">
+        <div class="hero-stage-inner">
+          <div class="hero-mascot hero-mascot-left" data-mascot="1">
+            <img src="./assets/hero/mascot-1.png" alt="" />
+          </div>
+          <div class="hero-text-block">
+            <p class="hero-text-main hero-text-main-bold" data-i18n="home.heroClosingMain">
+              Hago juegos, escribo libros y construyo IA local. Todo solo. Todo desde cero.
+            </p>
+            <p class="hero-text-sub" data-i18n="home.heroClosingSub">
+              Bueno, con un poco de ayuda de la IA.
+            </p>
+          </div>
+          <div class="hero-mascot hero-mascot-right" data-mascot="2">
+            <img src="./assets/hero/mascot-2.png" alt="" />
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#proyectos" class="btn btn-primary" data-i18n="home.heroCta">Ver Proyectos ↓</a>
+          <a href="trayectoria.html" class="btn btn-ghost" data-i18n="home.heroCtaSecondary">Mi historia</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DESTACATS -->
+<section class="featured-section section-padding" id="proyectos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="home.featuredLabel">Lo más reciente</span>
+      <h2 class="section-title" data-i18n="home.featuredTitle">Lo que acabo de soltar al mundo.</h2>
+      <p class="section-subtitle" data-i18n="home.featuredSubtitle">
+        Un juego donde cada decisión cuenta, y una historia donde cada palabra pesa.
       </p>
-      <div class="hero-tags reveal">
-        <span class="hero-tag" data-i18n="home.heroTag1">🌍 World Building</span>
-        <span class="hero-tag" data-i18n="home.heroTag2">🚀 Desarrollo Técnico</span>
-        <span class="hero-tag" data-i18n="home.heroTag3">🛠️ Unity Engine</span>
-      </div>
-      <div class="hero-cta reveal">
-        <a href="#proyectos" class="btn btn-primary" data-i18n="home.heroCta">Ver Proyectos ↓</a>
-      </div>
     </div>
-  </section>
 
-  <section class="section-padding featured-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label" data-i18n="home.featuredLabel">Lo más reciente</span>
-        <h2 class="section-title" data-i18n="home.featuredTitle">Dos mundos, un mismo universo creativo.</h2>
-        <p class="section-subtitle" data-i18n="home.featuredSubtitle">
-          Mis últimas creaciones: un juego donde cada decisión cuenta, y una historia donde cada palabra pesa.
-        </p>
-      </div>
+    <div class="featured-grid">
+      <!-- Joc destacat -->
+      <article class="featured-card reveal" id="featured-game">
+        <div class="featured-image">
+          <img src="" alt="" />
+          <div class="featured-overlay"></div>
+          <span class="featured-tag" data-i18n="home.featuredTagGame">🎮 Juego destacado</span>
+        </div>
+        <div class="featured-body">
+          <span class="featured-genre"></span>
+          <h3 class="featured-title"></h3>
+          <p class="featured-desc"></p>
+          <a href="#" class="btn btn-ghost btn-sm" data-i18n="home.featuredCtaGame">Ver ficha del juego →</a>
+        </div>
+      </article>
 
-      <div class="featured-grid">
-        <article class="featured-card featured-game reveal" id="featured-game">
-          <div class="featured-image">
-            <img src="" alt="" loading="lazy" />
-            <div class="featured-overlay"></div>
-            <span class="featured-tag" data-i18n="home.featuredTagGame">🎮 Juego destacado</span>
-          </div>
-          <div class="featured-body">
-            <span class="featured-genre"></span>
-            <h3 class="featured-title"></h3>
-            <p class="featured-desc"></p>
-            <a href="#" class="btn btn-primary btn-sm" data-i18n="home.featuredCtaGame">Ver ficha del juego →</a>
-          </div>
-        </article>
-
-        <article class="featured-card featured-book reveal" id="featured-book">
-          <div class="featured-image featured-book-cover">
-            <img src="" alt="" loading="lazy" />
-            <div class="featured-overlay"></div>
-            <span class="featured-tag" data-i18n="home.featuredTagBook">📚 Libro destacado</span>
-          </div>
-          <div class="featured-body">
-            <span class="featured-genre"></span>
-            <h3 class="featured-title"></h3>
-            <p class="featured-desc"></p>
-            <a href="#" class="btn btn-primary btn-sm" data-i18n="home.featuredCtaBook">Ver ficha del libro →</a>
-          </div>
-        </article>
-      </div>
+      <!-- Llibre destacat -->
+      <article class="featured-card reveal" id="featured-book">
+        <div class="featured-image featured-book-cover">
+          <img src="" alt="" />
+          <div class="featured-overlay"></div>
+          <span class="featured-tag" data-i18n="home.featuredTagBook">📚 Libro destacado</span>
+        </div>
+        <div class="featured-body">
+          <span class="featured-genre"></span>
+          <h3 class="featured-title"></h3>
+          <p class="featured-desc"></p>
+          <a href="#" class="btn btn-ghost btn-sm" data-i18n="home.featuredCtaBook">Ver ficha del libro →</a>
+        </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section-padding worlds-section">
-    <div class="container">
-      <div class="worlds-grid">
-        <a href="juegos.html" class="world-card reveal">
-          <div class="world-icon">🎮</div>
-          <h3 data-i18n="home.worldsGamesTitle">Videojuegos</h3>
-          <p data-i18n="home.worldsGamesDesc">Estrategia táctica y acción móvil desarrollada en Unity.</p>
-          <span class="world-arrow" data-i18n="home.worldsGamesCta">Explorar juegos →</span>
-        </a>
-        <a href="libros.html" class="world-card reveal">
-          <div class="world-icon">📚</div>
-          <h3 data-i18n="home.worldsBooksTitle">Literatura</h3>
-          <p data-i18n="home.worldsBooksDesc">Fantasía, ciencia ficción y thrillers.</p>
-          <span class="world-arrow" data-i18n="home.worldsBooksCta">Explorar libros →</span>
-        </a>
-        <a href="otros.html" class="world-card reveal">
-          <div class="world-icon">🔬</div>
-          <h3 data-i18n="home.worldsOtrosTitle">Investigación</h3>
-          <p data-i18n="home.worldsOtrosDesc">TDRs, herramientas y proyectos técnicos.</p>
-          <span class="world-arrow" data-i18n="home.worldsOtrosCta">Explorar proyectos →</span>
-        </a>
-        <a href="trayectoria.html" class="world-card reveal">
-          <div class="world-icon">📜</div>
-          <h3 data-i18n="home.worldsJourneyTitle">Trayectoria</h3>
-          <p data-i18n="home.worldsJourneyDesc">Devlogs y archivo histórico.</p>
-          <span class="world-arrow" data-i18n="home.worldsJourneyCta">Ver archivo →</span>
-        </a>
-      </div>
+<!-- ACTIVITAT -->
+<section class="activity-section section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="home.activityLabel">Bitácora</span>
+      <h2 class="section-title" data-i18n="home.activityTitle">Lo que he estado haciendo</h2>
+      <p class="section-subtitle" data-i18n="home.activitySubtitle">
+        Notas de desarrollo, lanzamientos y cambios. Todo agrupado por proyecto.
+      </p>
     </div>
-  </section>
 
-  <section id="actividad" class="activity-section section-padding">
+    <div class="devlog-list" id="lista-devblogs"></div>
+
+    <div class="archive-load-more">
+      <button class="btn btn-ghost" id="devblogs-load-more" style="display:none" data-i18n="home.activityLoadMore">Ver más actividad</button>
+    </div>
+  </div>
+</section>
+
+  <!-- ACTIVITAT -->
+  <section class="activity-section section-padding">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-label" data-i18n="home.activityLabel">Registro</span>
         <h2 class="section-title" data-i18n="home.activityTitle">Actividad Reciente</h2>
-        <p class="section-subtitle" data-i18n="home.activitySubtitle">Actualizaciones de desarrollo agrupadas por proyecto.</p>
+        <p class="section-subtitle" data-i18n="home.activitySubtitle">
+          Actualizaciones de desarrollo agrupadas por proyecto.
+        </p>
       </div>
+
       <div class="devlog-list" id="lista-devblogs"></div>
-      <div class="devblogs-pagination">
-        <button class="btn btn-ghost" id="devblogs-load-more" data-i18n="home.activityLoadMore">Ver más actividad</button>
+
+      <div class="archive-load-more">
+        <button class="btn btn-ghost" id="devblogs-load-more" style="display:none" data-i18n="home.activityLoadMore">Ver más actividad</button>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-content">
       <a href="index.html" class="nav-brand">
-        <img src="./assets/logo.gif" alt="irr 222" />
+        <img src="./assets/logo.gif" alt="irr 222 logo" />
         <span>irr 222</span>
       </a>
       <ul class="footer-links">
@@ -154,16 +221,31 @@
         <li><a href="trayectoria.html" data-i18n="nav.trayectoria">Trayectoria</a></li>
       </ul>
       <div class="footer-bottom">
-        <p class="footer-copy" data-i18n="footer.copy">© 2026 irr 222.</p>
-        <a href="https://infobyteirr222.netlify.app/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" data-i18n="footer.infoByte">Acceder a InfoByte →</a>
+        <span class="footer-copy" data-i18n="footer.copy">© 2026 irr 222.</span>
+        <a href="https://infobyteirr222.netlify.app/" class="btn btn-ghost btn-sm" data-i18n="footer.infoByte">Acceder a InfoByte →</a>
       </div>
     </div>
   </footer>
 
-  <div id="game-modal" class="modal" onclick="if(event.target===this)cerrarModal()">
+  <!-- MODAL -->
+  <div class="modal" id="game-modal">
     <div class="modal-content">
-      <button class="close-modal" onclick="cerrarModal()">✕</button>
+      <button class="close-modal" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="cerrarLightbox()" aria-label="Cerrar">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="lightboxPrev(event)" aria-label="Anterior">‹</button>
+    <button class="lightbox-nav lightbox-next" onclick="lightboxNext(event)" aria-label="Siguiente">›</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter"></span>
+      </div>
     </div>
   </div>
 

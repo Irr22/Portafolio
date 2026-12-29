@@ -1,0 +1,8 @@
+{
+  "_README": "Configuración pública del sitio. La clave de YouTube está protegida por la restricción de referer en Google Cloud, no por este archivo. Si usas Git, añade este archivo a .gitignore.",
+  "YOUTUBE_API_KEY": "AIzaSy...PEGA_AQUI_TU_CLAVE",
+  "SHEETY_URL": "",
+  "YT_CACHE_TTL_HORAS": 24,
+  "VLOGS_POR_PAGINA": 10,
+  "DEVLOGS_GRUPOS_POR_PAGINA": 3
+}

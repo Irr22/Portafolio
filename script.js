@@ -2,9 +2,9 @@
 //  CONFIGURACIÓN
 // ============================================================
 const CONFIG = {
-  DATOS_URL:  "./datos.json",
-  UI_URL:     "./i18n-ui.json",
-  APIS_URL:   "./apis.json",
+  DATOS_URL: "./datos.json",
+  UI_URL: "./i18n-ui.json",
+  APIS_URL: "./apis.json",
   SHEETY_URL: "",
   TIMELINE_POR_PAGINA: 8,
 };
@@ -31,7 +31,7 @@ function escapeAttr(s) {
 }
 function imgTag(img, alt = "", extraAttrs = "") {
   const src = imgSrc(img);
-  const fb  = imgFallback(img);
+  const fb = imgFallback(img);
   const fallbackAttr = fb ? `data-fallback="${escapeAttr(fb)}" onerror="window.__imgFallback(this)"` : "";
   return `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" ${fallbackAttr} ${extraAttrs} />`;
 }
@@ -51,7 +51,7 @@ window.__imgFallback = function (el) {
 // ============================================================
 const I18N = {
   lang: localStorage.getItem("lang") || "es",
-  ui: {},   // se rellena con i18n-ui.json
+  ui: {},
   t(obj) {
     if (obj == null) return "";
     if (typeof obj === "string") return obj;
@@ -77,9 +77,6 @@ const I18N = {
 };
 const t = (obj) => I18N.t(obj);
 
-// ------------------------------------------------------------
-//  Aplica data-i18n a nodos estáticos
-// ------------------------------------------------------------
 function applyStaticI18n() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const node = I18N.resolvePath(el.dataset.i18n);
@@ -99,16 +96,11 @@ function applyStaticI18n() {
   });
 }
 
-// ------------------------------------------------------------
-//  Selector de idioma
-// ------------------------------------------------------------
 function initLangSelector() {
   const containers = document.querySelectorAll("[data-lang-selector]");
   if (!containers.length) return;
   containers.forEach((c) => {
-    c.innerHTML = `
-      <button data-lang-btn="es" class="${I18N.lang === "es" ? "active" : ""}">ES</button>
-      <button data-lang-btn="en" class="${I18N.lang === "en" ? "active" : ""}">EN</button>`;
+    c.innerHTML = `<button data-lang-btn="es" class="${I18N.lang === "es" ? "active" : ""}">ES</button> <button data-lang-btn="en" class="${I18N.lang === "en" ? "active" : ""}">EN</button>`;
     c.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lang-btn]");
       if (!btn) return;
@@ -118,9 +110,6 @@ function initLangSelector() {
   });
 }
 
-// ------------------------------------------------------------
-//  Caption de galería con fallback "Imagen N"
-// ------------------------------------------------------------
 function captionGaleria(textoDefinido, index) {
   const txt = I18N.t(textoDefinido);
   if (txt && String(txt).trim() !== "") return txt;
@@ -136,32 +125,23 @@ async function cargarConfig() {
     const res = await fetch(CONFIG.APIS_URL, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const api = await res.json();
-    if (api.SHEETY_URL)                CONFIG.SHEETY_URL = String(api.SHEETY_URL).trim();
+    if (api.SHEETY_URL) CONFIG.SHEETY_URL = String(api.SHEETY_URL).trim();
     if (api.DEVLOGS_GRUPOS_POR_PAGINA) DEVLOGS_GRUPOS_POR_PAGINA = Number(api.DEVLOGS_GRUPOS_POR_PAGINA);
   } catch (err) {
     console.warn("[Config] apis.json no disponible:", err.message);
   }
 }
 
-// ============================================================
-//  CARGA DE DATOS (soporta modo monolítico y modo manifest)
-// ============================================================
 async function cargarDatos() {
-  // 1) Cargar manifest (o el propio datos.json monolítico)
   const resManifest = await fetch(CONFIG.DATOS_URL);
   if (!resManifest.ok) throw new Error("No se pudo cargar datos.json");
   const manifest = await resManifest.json();
-
-  // 2) Cargar i18n-ui.json en paralelo (da igual el modo)
   const uiPromise = fetch(CONFIG.UI_URL).then((r) => {
     if (!r.ok) throw new Error("No se pudo cargar i18n-ui.json");
     return r.json();
   });
-
   let datos;
-
   if (manifest._manifest && manifest.parts) {
-    // === MODO FRAGMENTADO ===
     const keys = Object.keys(manifest.parts);
     const results = await Promise.all(
       keys.map(async (key) => {
@@ -174,14 +154,9 @@ async function cargarDatos() {
     datos = {};
     results.forEach(({ key, data }) => { datos[key] = data; });
   } else {
-    // === MODO MONOLÍTICO (compatibilidad hacia atrás) ===
     datos = manifest;
   }
-
-  // 3) Esperar al i18n-ui.json
   I18N.ui = await uiPromise;
-
-  // 4) Procesar devblogs (Sheety + orden)
   let devblogs = [...(datos.devblogs || [])];
   if (CONFIG.SHEETY_URL) {
     try {
@@ -196,14 +171,13 @@ async function cargarDatos() {
     } catch (err) { console.warn("[Sheety]", err.message); }
   }
   devblogs.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-
   return {
-    proyectos:       datos.proyectos || [],
-    libros:          datos.libros || [],
+    proyectos: datos.proyectos || [],
+    libros: datos.libros || [],
     otros_proyectos: datos.otros_proyectos || [],
-    trayectoria:     datos.trayectoria || [],
+    trayectoria: datos.trayectoria || [],
     devblogs,
-    vlogs:           datos.vlogs || [],
+    vlogs: datos.vlogs || [],
   };
 }
 
@@ -305,25 +279,13 @@ function renderizarTarjetasDinamicas(lista) {
     c.innerHTML = `<p style="color:var(--text-muted);text-align:center;grid-column:1/-1">${t(I18N.resolvePath("juegos_page.noResults"))}</p>`;
     return;
   }
-  c.innerHTML = lista.map((p) => `
-    <article class="project-card" onclick="irAJuego('${p.id_proyecto}', 'proyectos')" data-categorias="${(p.categorias || []).join(",")}">
-      <div class="project-card-image">
-        ${imgTag(p.imagen, t(p.titulo))}
-        <div class="overlay"></div>
-        <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      </div>
-      <div class="project-card-body">
-        <div class="project-card-tags">${(p.categorias || []).map((c) => `<span class="project-tag">${c}</span>`).join("")}</div>
-        <h3>${t(p.titulo)}</h3>
-        <p>${t(p.descripcion).substring(0, 100)}${t(p.descripcion).length > 100 ? "…" : ""}</p>
-      </div>
-    </article>`).join("");
+  c.innerHTML = lista.map((p) => `<article class="project-card" onclick="irAJuego('${p.id_proyecto}', 'proyectos')" data-categorias="${(p.categorias || []).join(",")}"> <div class="project-card-image"> ${imgTag(p.imagen, t(p.titulo))} <div class="overlay"></div> <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div> </div> <div class="project-card-body"> <div class="project-card-tags">${(p.categorias || []).map((c) => `<span class="project-tag">${c}</span>`).join("")}</div> <h3>${t(p.titulo)}</h3> <p>${t(p.descripcion).substring(0, 100)}${t(p.descripcion).length > 100 ? "…" : ""}</p> </div> </article>`).join("");
 }
 function aplicarFiltrosJuegos() {
   renderizarTarjetasDinamicas(_allProyectos.filter((p) => {
     const cats = (p.categorias || []).map((x) => x.toLowerCase());
     return (filtroPlataformaActivo === "all" || cats.includes(filtroPlataformaActivo))
-        && (filtroGeneroActivo === "todos" || cats.includes(filtroGeneroActivo));
+      && (filtroGeneroActivo === "todos" || cats.includes(filtroGeneroActivo));
   }));
 }
 function initProjectFiltersDinamicos() {
@@ -335,7 +297,6 @@ function initProjectFiltersDinamicos() {
   const listaPlat = ["unity", "mobile", "pc", "web", "itch.io", "playstore"];
   const plats = ["all"], gens = ["todos"];
   set.forEach((c) => listaPlat.includes(c) ? plats.push(c) : gens.push(c));
-
   if (cP) {
     cP.innerHTML = plats.map((p) => `<button class="filter-btn ${p === filtroPlataformaActivo ? "active" : ""}" data-filter="${p}">${p === "all" ? t(I18N.resolvePath("juegos_page.allPlatforms")) : p.charAt(0).toUpperCase() + p.slice(1)}</button>`).join("");
     cP.onclick = (e) => {
@@ -365,35 +326,7 @@ function renderJuegoFicha(proyectos) {
   if (!j || !c) { if (c) c.innerHTML = `<p style="color:var(--danger)">${t(I18N.resolvePath("ficha.notFoundGame"))}</p>`; return; }
   document.title = `${t(j.titulo)} | irr 222`;
   const items = (j.imagenes_galeria || []).map((im, k) => ({ src: imgSrc(im), caption: captionGaleria(j.textos_galeria?.[k], k) }));
-  c.innerHTML = `
-    <div class="game-ficha">
-      <div class="game-ficha-hero reveal">
-        <div class="game-ficha-image">${imgTag(j.imagen, t(j.titulo))}</div>
-        <div class="game-ficha-header">
-          <div class="project-card-tags">${(j.categorias || []).map((x) => `<span class="project-tag">${x}</span>`).join("")}</div>
-          <h1 class="section-title">${t(j.titulo)}</h1>
-          <p class="section-subtitle">${t(j.descripcion)}</p>
-          <div class="game-ficha-cta">
-            ${j.link_juego ? `<a href="${j.link_juego}" target="_blank" rel="noopener" class="btn btn-primary">${t(I18N.resolvePath("ficha.downloadPlay"))}</a>` : ""}
-            ${j.link_demo  ? `<a href="${j.link_demo}"  target="_blank" rel="noopener" class="btn btn-ghost">${t(I18N.resolvePath("ficha.demo"))}</a>` : ""}
-          </div>
-        </div>
-      </div>
-      <div class="game-ficha-body reveal">
-        <div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.synopsisGame"))}</h2><div class="game-ficha-text">${t(j.info_publica).replace(/\n/g, "<br>")}</div></div>
-        <div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.techDetails"))}</h2><div class="game-ficha-text">${t(j.info_tecnica).replace(/\n/g, "<br>")}</div></div>
-        ${items.length ? `
-        <div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.gallery"))}</h2>
-          <div class="game-ficha-galeria">
-            ${items.map((it, i) => `
-              <figure onclick='abrirLightbox(${JSON.stringify(items)}, ${i})'>
-                <img src="${escapeAttr(it.src)}" alt="${escapeAttr(it.caption)}" loading="lazy" decoding="async" onerror="window.__imgFallback(this)" />
-                <figcaption>${it.caption}</figcaption>
-              </figure>`).join("")}
-          </div>
-        </div>` : ""}
-      </div>
-    </div>`;
+  c.innerHTML = `<div class="game-ficha"> <div class="game-ficha-hero reveal"> <div class="game-ficha-image">${imgTag(j.imagen, t(j.titulo))}</div> <div class="game-ficha-header"> <div class="project-card-tags">${(j.categorias || []).map((x) => `<span class="project-tag">${x}</span>`).join("")}</div> <h1 class="section-title">${t(j.titulo)}</h1> <p class="section-subtitle">${t(j.descripcion)}</p> <div class="game-ficha-cta"> ${j.link_juego ? `<a href="${j.link_juego}" target="_blank" rel="noopener" class="btn btn-primary">${t(I18N.resolvePath("ficha.downloadPlay"))}</a>` : ""} ${j.link_demo ? `<a href="${j.link_demo}" target="_blank" rel="noopener" class="btn btn-ghost">${t(I18N.resolvePath("ficha.demo"))}</a>` : ""} </div> </div> </div> <div class="game-ficha-body reveal"> <div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.synopsisGame"))}</h2><div class="game-ficha-text">${t(j.info_publica).replace(/\n/g, "<br>")}</div></div> <div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.techDetails"))}</h2><div class="game-ficha-text">${t(j.info_tecnica).replace(/\n/g, "<br>")}</div></div> ${items.length ? `<div class="game-ficha-section"><h2>${t(I18N.resolvePath("ficha.gallery"))}</h2><div class="game-ficha-galeria">${items.map((it, i) => `<figure onclick='abrirLightbox(${JSON.stringify(items)}, ${i})'> <img src="${escapeAttr(it.src)}" alt="${escapeAttr(it.caption)}" loading="lazy" decoding="async" onerror="window.__imgFallback(this)" /> <figcaption>${it.caption}</figcaption> </figure>`).join("")}</div></div>` : ""} </div> </div>`;
 }
 
 // ============================================================
@@ -407,22 +340,7 @@ function renderizarLibros(lista) {
     c.innerHTML = `<p style="color:var(--text-muted);text-align:center;grid-column:1/-1">${t(I18N.resolvePath("libros_page.noResults"))}</p>`;
     return;
   }
-  c.innerHTML = lista.map((l) => `
-    <article class="book-card" onclick="location.href='libro.html?id=${encodeURIComponent(l.id_libro)}'">
-      <div class="book-card-cover">
-        ${imgTag(l.portada, t(l.titulo))}
-        <div class="book-card-overlay"><span class="book-card-cta">→</span></div>
-      </div>
-      <div class="book-card-body">
-        <span class="book-card-genre">${t(l.genero)}</span>
-        <h3>${t(l.titulo)}</h3>
-        <p>${t(l.sinopsis_corta)}</p>
-        <div class="book-card-meta">
-          <span>📅 ${l.anio}</span>
-          <span>📄 ${l.paginas} ${t(I18N.resolvePath("libros_page.metaPages"))}</span>
-        </div>
-      </div>
-    </article>`).join("");
+  c.innerHTML = lista.map((l) => `<article class="book-card" onclick="location.href='libro.html?id=${encodeURIComponent(l.id_libro)}'"> <div class="book-card-cover"> ${imgTag(l.portada, t(l.titulo))} <div class="book-card-overlay"><span class="book-card-cta">→</span></div> </div> <div class="book-card-body"> <span class="book-card-genre">${t(l.genero)}</span> <h3>${t(l.titulo)}</h3> <p>${t(l.sinopsis_corta)}</p> <div class="book-card-meta"> <span>📅 ${l.anio}</span> <span>📄 ${l.paginas} ${t(I18N.resolvePath("libros_page.metaPages"))}</span> </div> </div> </article>`).join("");
 }
 function initBookFilters() {
   const f = document.getElementById("books-filter");
@@ -443,30 +361,7 @@ function renderLibroFicha(libros) {
   const c = document.getElementById("libro-ficha-content");
   if (!l || !c) { if (c) c.innerHTML = `<p style="color:var(--danger)">${t(I18N.resolvePath("ficha.notFoundBook"))}</p>`; return; }
   document.title = `${t(l.titulo)} | irr 222`;
-  c.innerHTML = `
-    <div class="book-ficha">
-      <div class="book-ficha-hero reveal">
-        <div class="book-ficha-cover">${imgTag(l.portada, t(l.titulo))}</div>
-        <div class="book-ficha-header">
-          <span class="book-card-genre">${t(l.genero)}</span>
-          <h1 class="section-title">${t(l.titulo)}</h1>
-          <div class="book-ficha-meta">
-            <span>📅 ${l.anio}</span>
-            <span>📄 ${l.paginas} ${I18N.lang === "en" ? "pages" : "páginas"}</span>
-            <span>📚 ${t(l.formato)}</span>
-          </div>
-          <p class="section-subtitle">${t(l.sinopsis_corta)}</p>
-          <div class="book-ficha-cta">
-            ${l.enlace_compra ? `<a href="${l.enlace_compra}" target="_blank" rel="noopener" class="btn btn-primary">${t(I18N.resolvePath("ficha.buyBook"))}</a>` : ""}
-            ${l.enlace_lectura ? `<a href="${l.enlace_lectura}" target="_blank" rel="noopener" class="btn btn-ghost">${t(I18N.resolvePath("ficha.readChapter"))}</a>` : ""}
-          </div>
-        </div>
-      </div>
-      <div class="book-ficha-body reveal">
-        <div class="book-ficha-section"><h2>${t(I18N.resolvePath("ficha.fullSynopsis"))}</h2><div class="book-ficha-text">${t(l.sinopsis_completa).replace(/\n/g, "<br>")}</div></div>
-        ${l.primer_capitulo ? `<div class="book-ficha-section"><h2>${t(I18N.resolvePath("ficha.firstLines"))}</h2><blockquote class="book-ficha-quote">"${t(l.primer_capitulo)}"</blockquote></div>` : ""}
-      </div>
-    </div>`;
+  c.innerHTML = `<div class="book-ficha"> <div class="book-ficha-hero reveal"> <div class="book-ficha-cover">${imgTag(l.portada, t(l.titulo))}</div> <div class="book-ficha-header"> <span class="book-card-genre">${t(l.genero)}</span> <h1 class="section-title">${t(l.titulo)}</h1> <div class="book-ficha-meta"> <span>📅 ${l.anio}</span> <span>📄 ${l.paginas} ${I18N.lang === "en" ? "pages" : "páginas"}</span> <span>📚 ${t(l.formato)}</span> </div> <p class="section-subtitle">${t(l.sinopsis_corta)}</p> <div class="book-ficha-cta"> ${l.enlace_compra ? `<a href="${l.enlace_compra}" target="_blank" rel="noopener" class="btn btn-primary">${t(I18N.resolvePath("ficha.buyBook"))}</a>` : ""} ${l.enlace_lectura ? `<a href="${l.enlace_lectura}" target="_blank" rel="noopener" class="btn btn-ghost">${t(I18N.resolvePath("ficha.readChapter"))}</a>` : ""} </div> </div> </div> <div class="book-ficha-body reveal"> <div class="book-ficha-section"><h2>${t(I18N.resolvePath("ficha.fullSynopsis"))}</h2><div class="book-ficha-text">${t(l.sinopsis_completa).replace(/\n/g, "<br>")}</div></div> ${l.primer_capitulo ? `<div class="book-ficha-section"><h2>${t(I18N.resolvePath("ficha.firstLines"))}</h2><blockquote class="book-ficha-quote">"${t(l.primer_capitulo)}"</blockquote></div>` : ""} </div> </div>`;
 }
 
 // ============================================================
@@ -486,19 +381,7 @@ function renderizarOtrosGrid(lista) {
   }
   c.innerHTML = lista.map((o) => {
     const icon = TIPO_ICON[o.tipo] || "📁";
-    return `
-      <article class="other-card" onclick="location.href='otro.html?id=${encodeURIComponent(o.id_proyecto)}'">
-        <div class="other-card-image">
-          ${imgTag(o.imagen, t(o.titulo))}
-          <span class="other-card-type">${icon} ${o.tipo}</span>
-        </div>
-        <div class="other-card-body">
-          <span class="other-card-cat">${t(o.categoria)}</span>
-          <h3>${t(o.titulo)}</h3>
-          <p>${t(o.descripcion).substring(0, 130)}${t(o.descripcion).length > 130 ? "…" : ""}</p>
-          <div class="other-card-tech">${(o.tecnologias || []).slice(0, 4).map((tech) => `<span class="tech-chip">${tech}</span>`).join("")}</div>
-        </div>
-      </article>`;
+    return `<article class="other-card" onclick="location.href='otro.html?id=${encodeURIComponent(o.id_proyecto)}'"> <div class="other-card-image"> ${imgTag(o.imagen, t(o.titulo))} <span class="other-card-type">${icon} ${o.tipo}</span> </div> <div class="other-card-body"> <span class="other-card-cat">${t(o.categoria)}</span> <h3>${t(o.titulo)}</h3> <p>${t(o.descripcion).substring(0, 130)}${t(o.descripcion).length > 130 ? "…" : ""}</p> <div class="other-card-tech">${(o.tecnologias || []).slice(0, 4).map((tech) => `<span class="tech-chip">${tech}</span>`).join("")}</div> </div> </article>`;
   }).join("");
 }
 function aplicarFiltrosOtros() {
@@ -539,37 +422,7 @@ function renderOtroFicha(otros) {
   if (!o || !c) { if (c) c.innerHTML = `<p style="color:var(--danger)">${t(I18N.resolvePath("ficha.notFoundOtro"))}</p>`; return; }
   document.title = `${t(o.titulo)} | irr 222`;
   const icon = TIPO_ICON[o.tipo] || "📁";
-  c.innerHTML = `
-    <div class="other-ficha">
-      <div class="other-ficha-hero reveal">
-        <div class="other-ficha-image">${imgTag(o.imagen, t(o.titulo))}</div>
-        <div class="other-ficha-header">
-          <span class="other-card-type">${icon} ${o.tipo}</span>
-          <span class="book-card-genre">${t(o.categoria)}</span>
-          <h1 class="section-title">${t(o.titulo)}</h1>
-          <p class="section-subtitle">${t(o.descripcion)}</p>
-          <div class="other-ficha-meta">
-            <div><strong>${t(I18N.resolvePath("ficha.context"))}:</strong> <span>${t(o.contexto)}</span></div>
-            <div><strong>${t(I18N.resolvePath("ficha.status"))}:</strong> <span>${t(o.estado)}</span></div>
-          </div>
-          <div class="other-ficha-tech">
-            <h4>${t(I18N.resolvePath("ficha.tech"))}</h4>
-            <div class="tech-stack">${(o.tecnologias || []).map((x) => `<span class="tech-chip tech-chip-lg">${x}</span>`).join("")}</div>
-          </div>
-          ${(o.enlaces?.length) ? `
-          <div class="other-ficha-links">
-            <h4>${t(I18N.resolvePath("ficha.links"))}</h4>
-            <div class="link-buttons">
-              ${o.enlaces.map((lnk) => `<a href="${lnk.url}" target="_blank" rel="noopener" class="btn btn-${lnk.tipo === "repo" ? "ghost" : "primary"} btn-sm">${t(lnk.label)}</a>`).join("")}
-            </div>
-          </div>` : ""}
-        </div>
-      </div>
-      <div class="other-ficha-body reveal">
-        <div class="other-ficha-section"><h2>📖 ${t(I18N.resolvePath("ficha.synopsisGame"))}</h2><div class="other-ficha-text">${t(o.info_publica).replace(/\n/g, "<br>")}</div></div>
-        <div class="other-ficha-section"><h2>${t(I18N.resolvePath("ficha.techDetails"))}</h2><div class="other-ficha-text">${t(o.info_tecnica).replace(/\n/g, "<br>")}</div></div>
-      </div>
-    </div>`;
+  c.innerHTML = `<div class="other-ficha"> <div class="other-ficha-hero reveal"> <div class="other-ficha-image">${imgTag(o.imagen, t(o.titulo))}</div> <div class="other-ficha-header"> <span class="other-card-type">${icon} ${o.tipo}</span> <span class="book-card-genre">${t(o.categoria)}</span> <h1 class="section-title">${t(o.titulo)}</h1> <p class="section-subtitle">${t(o.descripcion)}</p> <div class="other-ficha-meta"> <div><strong>${t(I18N.resolvePath("ficha.context"))}:</strong> <span>${t(o.contexto)}</span></div> <div><strong>${t(I18N.resolvePath("ficha.status"))}:</strong> <span>${t(o.estado)}</span></div> </div> <div class="other-ficha-tech"> <h4>${t(I18N.resolvePath("ficha.tech"))}</h4> <div class="tech-stack">${(o.tecnologias || []).map((x) => `<span class="tech-chip tech-chip-lg">${x}</span>`).join("")}</div> </div> ${(o.enlaces?.length) ? `<div class="other-ficha-links"><h4>${t(I18N.resolvePath("ficha.links"))}</h4><div class="link-buttons">${o.enlaces.map((lnk) => `<a href="${lnk.url}" target="_blank" rel="noopener" class="btn btn-${lnk.tipo === "repo" ? "ghost" : "primary"} btn-sm">${t(lnk.label)}</a>`).join("")}</div></div>` : ""} </div> </div> <div class="other-ficha-body reveal"> <div class="other-ficha-section"><h2>📖 ${t(I18N.resolvePath("ficha.synopsisGame"))}</h2><div class="other-ficha-text">${t(o.info_publica).replace(/\n/g, "<br>")}</div></div> <div class="other-ficha-section"><h2>${t(I18N.resolvePath("ficha.techDetails"))}</h2><div class="other-ficha-text">${t(o.info_tecnica).replace(/\n/g, "<br>")}</div></div> </div> </div>`;
 }
 
 // ============================================================
@@ -586,22 +439,7 @@ function renderDevblogsGeneral(proyectos, devblogs) {
   const juegos = proyectos.filter((j) => (g[j.id_proyecto] || []).length > 0).slice(0, _devlogsVisibles);
   c.innerHTML = juegos.map((j) => {
     const ups = g[j.id_proyecto];
-    return `
-      <div class="grupo-juego-devblog">
-        <div class="devlog-item" onclick="toggleDevblogs('${j.id_proyecto}')">
-          <div class="devlog-info"><span class="tag-juego-small">${t(j.titulo)}</span><h3>${I18N.lang === "en" ? "Updates for" : "Actualizaciones de"} ${t(j.titulo)}</h3></div>
-          <div class="devlog-meta"><span>${ups.length}</span><span class="chevron" id="chevron-${j.id_proyecto}">▼</span></div>
-        </div>
-        <div id="desplegable-${j.id_proyecto}" class="devblog-desplegable">
-          ${ups.map((u) => {
-            const i = devblogs.indexOf(u);
-            return `<div class="devlog-item devlog-hijo" onclick="event.stopPropagation(); abrirDevblog(${i})">
-              <div class="devlog-info"><h3>${t(u.titulo)}</h3><p>${t(u.contenido).substring(0, 120)}…</p></div>
-              <div class="devlog-meta"><span>${formatearFecha(u.fecha)}</span></div>
-            </div>`;
-          }).join("")}
-        </div>
-      </div>`;
+    return `<div class="grupo-juego-devblog"> <div class="devlog-item" onclick="toggleDevblogs('${j.id_proyecto}')"> <div class="devlog-info"><span class="tag-juego-small">${t(j.titulo)}</span><h3>${I18N.lang === "en" ? "Updates for" : "Actualizaciones de"} ${t(j.titulo)}</h3></div> <div class="devlog-meta"><span>${ups.length}</span><span class="chevron" id="chevron-${j.id_proyecto}">▼</span></div> </div> <div id="desplegable-${j.id_proyecto}" class="devblog-desplegable"> ${ups.map((u) => { const i = devblogs.indexOf(u); return `<div class="devlog-item devlog-hijo" onclick="event.stopPropagation(); abrirDevblog(${i})"><div class="devlog-info"><h3>${t(u.titulo)}</h3><p>${t(u.contenido).substring(0, 120)}…</p></div><div class="devlog-meta"><span>${formatearFecha(u.fecha)}</span></div></div>`; }).join("")} </div> </div>`;
   }).join("") || "<p style='color:var(--text-muted);text-align:center'>—</p>";
   if (btn) {
     const rest = proyectos.filter((j) => (g[j.id_proyecto] || []).length > 0).length - _devlogsVisibles;
@@ -623,17 +461,11 @@ window.abrirDevblog = function (index) {
   const d = (window._devblogs || [])[index]; if (!d) return;
   const esLibro = d.tipo === "libro";
   const ent = esLibro ? (window._libros || []).find((l) => l.id_libro === d.idProyecto)
-                      : (window._proyectos || []).find((p) => p.id_proyecto === d.idProyecto);
+    : (window._proyectos || []).find((p) => p.id_proyecto === d.idProyecto);
   const nombre = ent ? t(ent.titulo) : d.idProyecto;
   const modal = document.getElementById("game-modal"), body = document.getElementById("modal-body");
   if (!modal || !body) return;
-  body.innerHTML = `
-    <div class="modal-devblog">
-      <p class="modal-meta">${esLibro ? "📚" : "🎮"} ${nombre} · ${formatearFecha(d.fecha)}</p>
-      <h1 class="modal-titulo">${t(d.titulo)}</h1>
-      <div class="modal-contenido">${t(d.contenido).replace(/\n/g, "<br>")}</div>
-      ${!esLibro ? `<button class="btn btn-ghost" style="margin-top:24px" onclick="irAJuego('${d.idProyecto}', 'actividad')">${t(I18N.resolvePath("ficha.viewGame"))}</button>` : ""}
-    </div>`;
+  body.innerHTML = `<div class="modal-devblog"> <p class="modal-meta">${esLibro ? "📚" : "🎮"} ${nombre} · ${formatearFecha(d.fecha)}</p> <h1 class="modal-titulo">${t(d.titulo)}</h1> <div class="modal-contenido">${t(d.contenido).replace(/\n/g, "<br>")}</div> ${!esLibro ? `<button class="btn btn-ghost" style="margin-top:24px" onclick="irAJuego('${d.idProyecto}', 'actividad')">${t(I18N.resolvePath("ficha.viewGame"))}</button>` : ""} </div>`;
   modal.style.display = "block"; document.body.style.overflow = "hidden";
 };
 
@@ -646,48 +478,16 @@ function renderTimeline(data) {
   const idx = document.getElementById("timeline-index");
   if (!c) return;
   if (!data?.length) { c.innerHTML = '<p style="color:var(--text-muted);text-align:center">—</p>'; if (idx) idx.innerHTML = ""; return; }
-
-  // Orden inverso (más nuevo → más viejo)
   const etapas = [...data].sort((a, b) => parseInt(b.anio || 0, 10) - parseInt(a.anio || 0, 10));
-
   c.innerHTML = etapas.map((et) => {
     const yid = `year-${et.anio || "sin-fecha"}`;
     const hitos = [...(et.hitos || [])].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-    return `
-      <div class="timeline-year" id="${yid}" data-year="${et.anio}">
-        <div class="timeline-year-marker">${t(et.etapa)}</div>
-        <div class="timeline-entries">
-          ${hitos.map((h) => {
-            const major = h.importancia === "major";
-            const tipo  = h.tipo || "juego";
-            const tagCls = tipo === "libro" ? "tag-libro" : tipo === "otros" ? "tag-otros" : "tag-juego";
-            const icon = tipo === "libro" ? "📚" : tipo === "otros" ? "🔬" : "🎮";
-            return `
-              <div class="timeline-entry ${major ? "major" : "minor"} reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                  <div class="timeline-meta">
-                    <span class="timeline-date">${formatearFecha(h.fecha)}</span>
-                    <span class="timeline-tag ${tagCls}">${icon} ${tipo}</span>
-                    ${major ? `<span class="timeline-tag tag-major">⭐ ${t(I18N.resolvePath("trayectoria_page.badgeMajor"))}</span>`
-                            : `<span class="timeline-tag tag-minor">${t(I18N.resolvePath("trayectoria_page.badgeMinor"))}</span>`}
-                  </div>
-                  <h3>${t(h.titulo)}</h3>
-                  <p>${t(h.descripcion)}</p>
-                </div>
-              </div>`;
-          }).join("")}
-        </div>
-      </div>`;
+    return `<div class="timeline-year" id="${yid}" data-year="${et.anio}"> <div class="timeline-year-marker">${t(et.etapa)}</div> <div class="timeline-entries"> ${hitos.map((h) => { const major = h.importancia === "major"; const tipo = h.tipo || "juego"; const tagCls = tipo === "libro" ? "tag-libro" : tipo === "otros" ? "tag-otros" : "tag-juego"; const icon = tipo === "libro" ? "📚" : tipo === "otros" ? "🔬" : "🎮"; return `<div class="timeline-entry ${major ? "major" : "minor"} reveal"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-meta"><span class="timeline-date">${formatearFecha(h.fecha)}</span><span class="timeline-tag ${tagCls}">${icon} ${tipo}</span>${major ? `<span class="timeline-tag tag-major">⭐ ${t(I18N.resolvePath("trayectoria_page.badgeMajor"))}</span>` : `<span class="timeline-tag tag-minor">${t(I18N.resolvePath("trayectoria_page.badgeMinor"))}</span>`}</div><h3>${t(h.titulo)}</h3><p>${t(h.descripcion)}</p></div></div>`; }).join("")} </div> </div>`;
   }).join("");
-
   if (idx) {
     idx.innerHTML = etapas.map((et) => {
       const yid = `year-${et.anio || "sin-fecha"}`;
-      return `<button class="timeline-index-item" data-target="${yid}">
-        <span class="timeline-index-year">${et.anio || "—"}</span>
-        <span class="timeline-index-count">${(et.hitos || []).length}</span>
-      </button>`;
+      return `<button class="timeline-index-item" data-target="${yid}"> <span class="timeline-index-year">${et.anio || "—"}</span> <span class="timeline-index-count">${(et.hitos || []).length}</span> </button>`;
     }).join("");
     idx.querySelectorAll(".timeline-index-item").forEach((b) => b.addEventListener("click", () => {
       const el = document.getElementById(b.dataset.target);
@@ -767,7 +567,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") lightboxPrev();
   if (e.key === "ArrowRight") lightboxNext();
 });
-// Swipe táctil
 (function initLightboxSwipe() {
   let startX = 0, startY = 0;
   document.addEventListener("touchstart", (e) => {
@@ -801,13 +600,34 @@ function restaurarScrollDeVuelta() {
 }
 
 // ============================================================
+//  HERO: Experiència per etapes (IntersectionObserver)
+// ============================================================
+function initHeroStages() {
+  const stages = document.querySelectorAll(".hero-stage");
+  if (!stages.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const stage = entry.target;
+      const isHeader = stage.classList.contains("hero-stage-header");
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        stage.classList.add("active");
+        if (isHeader) stage.classList.remove("fade-out");
+      } else {
+        stage.classList.remove("active");
+        if (isHeader) stage.classList.add("fade-out");
+      }
+    });
+  }, { threshold: 0.5, rootMargin: "-10% 0px -10% 0px" });
+  stages.forEach((stage) => observer.observe(stage));
+}
+
+// ============================================================
 //  RENDER POR PÁGINA
 // ============================================================
 function renderCurrentPage() {
   applyStaticI18n();
   const page = paginaActual();
   const { proyectos = [], libros = [], otros_proyectos = [], trayectoria = [], devblogs = [] } = window._data || {};
-
   if (page === "home") {
     renderHome(proyectos, libros);
     renderDevblogsGeneral(proyectos, devblogs);
@@ -846,7 +666,6 @@ async function init() {
   initNavbar();
   initModalClose();
   initLangSelector();
-
   try {
     const data = await cargarDatos();
     window._data = data;
@@ -855,6 +674,7 @@ async function init() {
     window._devblogs = data.devblogs;
     renderCurrentPage();
     restaurarScrollDeVuelta();
+    initHeroStages();
   } catch (err) {
     console.error("[Hub] ❌", err);
     ["grid-proyectos", "grid-libros", "grid-otros", "lista-devblogs", "timeline"].forEach((id) => {

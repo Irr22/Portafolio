@@ -33,15 +33,54 @@
     </div>
   </nav>
 
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label reveal" data-i18n="trayectoria_page.label">Registro Histórico</span>
-      <h1 class="section-title reveal" data-i18n="trayectoria_page.title">Mi Cronología / Trayectoria</h1>
-      <p class="section-subtitle reveal" data-i18n="trayectoria_page.subtitle">
-        Una línea temporal dividida en etapas clave que resume mi evolución como desarrollador independiente.
-      </p>
+  <main>
+    <!-- HEADER EXISTENT -->
+    <section class="page-header">
+      <div class="container">
+        <a href="index.html" class="back-link">← Inicio</a>
+        <span class="section-label" data-i18n="trayectoria_page.label">Registro Histórico</span>
+        <h1 class="section-title" data-i18n="trayectoria_page.title">Mi Cronología / Trayectoria</h1>
+        <p class="section-subtitle" data-i18n="trayectoria_page.subtitle">
+          Una línea temporal dividida en etapas clave que resume mi evolución como desarrollador independiente.
+        </p>
+      </div>
+    </section>
+
+    <!-- 🆕 BOTÓ QUE PORTA AL WRAPPED -->
+    <div class="container" style="padding-top: 20px; padding-bottom: 10px;">
+      <a href="#wrapped-section" class="btn-wrapped-scroll">
+        <span class="btn-wrapped-icon">🎁</span>
+        <span data-i18n="wrapped_page.scrollToWrapped">Ver Wrapped 2026 ↓</span>
+      </a>
     </div>
-  </section>
+
+    <!-- TIMELINE (renderitzat per JS) -->
+    <section class="archive-section section-padding">
+      <div class="container">
+        <div class="timeline-layout">
+          <aside class="timeline-index" id="timeline-index"></aside>
+          <div class="timeline-main">
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🆕 SECCIÓ WRAPPED (amb ID per l'anchor) -->
+    <!-- Accés a Wrapped -->
+    <section id="wrapped-section" class="wrapped-cta reveal" style="text-align:center; padding: 60px 24px;">
+      <span class="section-label" style="justify-content:center;" data-i18n="wrapped_page.label">Wrapped Anual</span>
+      <h2 class="section-title" style="margin: 16px 0;">
+        Wrappeds
+      </h2>
+      <p class="section-subtitle" style="margin: 0 auto 24px; text-align:center;">
+        Los números de cada año: redes, juegos y TDR.
+      </p>
+      <a href="wrapped.html" class="btn btn-primary">
+        <span data-i18n="wrapped_page.cta">Ver Wrappeds →</span>
+      </a>
+    </section>
+  </main>
 
   <section class="section-padding archive-section">
     <div class="container">
@@ -53,7 +92,7 @@
       </div>
     </div>
   </section>
-
+  
   <footer class="footer">
     <div class="container footer-content">
       <a href="index.html" class="nav-brand">
