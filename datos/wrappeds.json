@@ -69,8 +69,8 @@
       ]
     },
     "video": {
-      "youtube": "https://www.youtube.com/embed/VIDEO_ID_AQUI",
-      "short": "https://youtube.com/shorts/SHORT_ID_AQUI",
+      "youtube": "",
+      "short": "",
       "title": { "es": "El Wrapped completo, en vídeo", "en": "The full Wrapped, on video" },
       "caption": { "es": "Si prefieres verlo antes que leerlo, aquí lo tienes.", "en": "If you'd rather watch it than read it, here it is." },
       "shortCaption": { "es": "Ver el Short →", "en": "Watch the Short →" }
