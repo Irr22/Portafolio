@@ -10,7 +10,7 @@
         "src":      "./assets/juegos/medieval-empire/portada.jpg",
         "fallback": "https://i.postimg.cc/tRhFyHKS/Anadir-un-titulo-(1).png"
       },
-      "link_juego": "https://play.google.com/store/apps/details?id=com.Irr22.com.unity.template.mobile2D&hl=es_PY",
+      "link_juego": "",
       "link_demo": "https://irr-222.itch.io/medieval-empiere",
       "info_publica": {
       "es": "Medieval Empire te sumerge en batallas épicas donde la estrategia es clave. Construye tu ejército, posiciona tus tropas sabiamente y conquista territorios enemigos.\n\nCaracterísticas principales:\n• Modo Historia con múltiples niveles y progresión táctica.\n• Sistema de combate táctico por turnos.\n• Variedad de unidades: arqueros, caballería, infantería y mejoras de tropas.\n• Sistema Multijugador PvE con clasificaciones mensuales y actualización de ligas.\n• Pase de Batalla desbloqueable mediante puntos de combate, misiones y partidas diarias.\n• 5 Ligas competitivas donde las restricciones de unidades ponen a prueba tu estrategia.\n• Modos de juego avanzados: Batallas tácticas de 3 dificultades y Modo Infinito.\n• Banda sonora atmosférica e inmersiva adaptada al combate.\n\nCada decisión cuenta en el campo de batalla. ¿Serás capaz de liderar tu imperio hacia la victoria?",
@@ -44,7 +44,7 @@
         "src":      "./assets/juegos/goblin-forest-slayer/portada.png",
         "fallback": "https://i.postimg.cc/d1Mpkyqc/Diseno-sin-titulo-(2).png"
       },
-      "link_juego": "https://play.google.com/store/apps/details?id=com.Irr22.Goblinforestslayer&hl=es",
+      "link_juego": "",
       "link_demo": "",
       "info_publica": {
         "es": "Adéntrate en un oscuro bosque plagado de criaturas hostiles. Como el último defensor del reino, tu misión es eliminar las hordas de goblins que amenazan la paz.\n\nCaracterísticas:\n• Combate dinámico y frenético\n• Sistema de oleadas progresivas\n• Power-ups y habilidades especiales\n• Múltiples tipos de enemigos",
@@ -109,7 +109,7 @@
         "src":      "./assets/juegos/la-orden-mision-cero/portada.png",
         "fallback": "https://i.postimg.cc/2LYHNtxS/la-orden-mision-cero.png"
       },
-      "link_juego": "https://play.google.com/store/apps/details?id=com.irr22.laordenmisioncero",
+      "link_juego": "",
       "link_demo": "",
       "info_publica": {
         "es": "Un misterio medieval te aguarda. Un soldado sin recuerdos. Una verdad por descubrir.\n\nApareces en mitad del caos. No sabes quién eres, dónde estás ni por qué todos buscan tu cabeza. Lo único seguro es que debes blandir tu espada y luchar para sobrevivir.\n\nÁbrete paso a través de hordas de enemigos en este RPG de acción 2D vertical diseñado para jugar cómodamente con una sola mano.\n\nESTADO DE DESARROLLO:\n• ¡Actualmente en desarrollo activo! Es mi proyecto más ambicioso y de mayor escala hasta la fecha.\n• Capítulo 1 disponible en Google Play, con 9 capítulos más planificados a largo plazo para expandir toda la narrativa.",
